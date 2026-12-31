@@ -5,9 +5,9 @@ import * as Backdrop from "./backdrop";
 
 let pauseNextIteration = false;
 
-export let init = (gl, width, height) => {
+export let init = (gl) => {
   Backdrop.init(gl);
-  Platform.init(gl, width, height);
+  Platform.init(gl);
 };
 
 export let loadLevel = Platform.loadLevel;

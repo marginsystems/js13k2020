@@ -7,14 +7,10 @@ let gridWidth,
   parentTransform = identity(),
   state = 0,
   levelFinished = false,
-  initPos = [0, 0],
-  gameWidth,
-  gameHeight;
+  initPos = [0, 0];
 export let platforms = [];
 
-export let init = (gl, width, height) => {
-  gameWidth = width;
-  gameHeight = height;
+export let init = (gl) => {
   Tile.init(gl);
   Player.init(gl);
 };
@@ -84,8 +80,22 @@ export let draw = (gl) => {
   Player.draw(gl);
 };
 
+let frameLevel = (viewWidth, viewHeight) => {
+  // upright, the whole level fills the width. a tile is 60 wide and turned by
+  // 0.5: a row and a column together span 82, and 25 up and 46 down
+  let upright = viewHeight > viewWidth,
+    width = upright ? gridWidth * 82 + 80 : viewWidth,
+    height = (width * viewHeight) / viewWidth;
+  Camera.update(width, height);
+  parentTransform = transform(identity(), {
+    x: upright ? 40 : viewWidth / 3,
+    y: upright ? height / 2 - gridWidth * 10 : (viewHeight * 2) / 3,
+    rx: -degToRad(30),
+    rz: -0.5,
+  });
+};
+
 export let loadLevel = (levelData) => {
-  Camera.update(gameWidth, gameHeight);
   // to temporarily hide player until tiles show up
   Player.initPos(-10, -10);
   [gridWidth, tiles] = levelData.split(":");
@@ -96,14 +106,7 @@ export let loadLevel = (levelData) => {
     return 0;
   }
 
-  {
-    parentTransform = transform(identity(), {
-      x: gameWidth / 3,
-      y: (gameHeight * 2) / 3,
-      rx: -degToRad(30),
-      rz: -0.5,
-    });
-  }
+  Camera.setFrame(frameLevel);
   // Fastest array initialization https://stackoverflow.com/q/1295584/7683374
   (parsedTiles = []).length = gridWidth * gridWidth;
   // init with tile gap

@@ -174,6 +174,9 @@ export let draw = (gl, time) => {
 
   vertexBuffer.bind(2, activeProgram.attribs.vertex);
   gl.uniform1f(activeProgram.uniforms.time, time / 10000);
-  gl.uniform1f(activeProgram.uniforms.aspect, 1280 / 720);
+  gl.uniform1f(
+    activeProgram.uniforms.aspect,
+    gl.canvas.width / gl.canvas.height
+  );
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 };

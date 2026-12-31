@@ -2,6 +2,9 @@ import * as Camera from "./engine/camera";
 import * as Scene from "./scene";
 import * as Editor from "./editor.js";
 
+// a finger is the only way to play
+export let isTouch = matchMedia("(hover: none) and (pointer: coarse)").matches;
+
 /**
  * Global game state
  * 0 = not running
@@ -16,8 +19,7 @@ import * as Editor from "./editor.js";
 export let gameState = {
   hasCoil: false,
   editedLevel: false,
-  // on from the start where a finger is the only way to play
-  touchControls: matchMedia("(hover: none) and (pointer: coarse)").matches,
+  touchControls: isTouch,
   state: 0,
   level: 0,
 };
@@ -37,9 +39,9 @@ let clearScreen = () => gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 export let initGame = (canvas, width, height) => {
   gl = canvas.getContext("webgl");
 
-  Camera.update(width, height);
-  Scene.init(gl, width, height);
-  Editor.init(gl, width, height);
+  Camera.resize(width, height);
+  Scene.init(gl);
+  Editor.init(gl);
 
   gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
   gl.clearColor(0.1, 0.1, 0.1, 1.0);

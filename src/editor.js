@@ -10,8 +10,6 @@ let gridWidth = 1,
   parentTransform = identity(),
   platforms = [],
   tileData = [],
-  sceneWidth,
-  sceneHeight,
   pauseNextIteration = false,
   // These two keep track of the number of negative(outside of grid) steps we've taken
   // So we could update tileData grid properly
@@ -19,24 +17,26 @@ let gridWidth = 1,
   negativeX = 1,
   negativeY = 1;
 
-export let reset = () => {
-  state = 0;
-  Camera.update(sceneWidth, sceneHeight);
+let frameEditor = (viewWidth, viewHeight) => {
+  Camera.update(viewWidth, viewHeight);
   parentTransform = transform(identity(), {
-    x: sceneWidth / 3,
-    y: (sceneHeight * 2) / 3,
+    x: viewWidth / 3,
+    y: (viewHeight * 2) / 3,
     rx: -degToRad(30),
     rz: -0.5,
   });
+};
+
+export let reset = () => {
+  state = 0;
+  Camera.setFrame(frameEditor);
   negativeX = negativeY = gridWidth = 1;
   Selector.reset();
   platforms = [["x"]];
   tileData = [[createTileData(0, 0, "x", true)]];
 };
 
-export let init = (gl, width, height) => {
-  sceneWidth = width;
-  sceneHeight = height;
+export let init = (gl) => {
   // no need to init tiles, already done in game.js
   Selector.init(gl);
 };

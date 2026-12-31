@@ -136,6 +136,11 @@ input{
 #b0,#b2{border-right :30px solid #aaa}
 #b1,#b3{border-left  :30px solid #aaa}
 .b4{position:absolute;left:10rem;}
+@media(max-height:540px) and (orientation:landscape){
+ /* a phone held sideways: beside the level, not on top of it */
+ #controls{left:auto;right:1rem;bottom:1rem;transform:none}
+ .b4{left:auto;right:10rem}
+}
 
 @media(max-width:540px){
  #levelsgrid{grid-template-columns:repeat(2,1fr)}

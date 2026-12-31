@@ -10,3 +10,17 @@ export let update = (width, height) => {
 export let move = (x, y) => {
   transform(projectionMatrix, { x, y });
 };
+
+let viewWidth, viewHeight, frame = update;
+
+// how the current scene fits itself into the view, now and after every resize
+export let setFrame = (newFrame) => {
+  frame = newFrame;
+  frame(viewWidth, viewHeight);
+};
+
+export let resize = (width, height) => {
+  viewWidth = width;
+  viewHeight = height;
+  frame(width, height);
+};
