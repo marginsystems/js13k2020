@@ -13,7 +13,7 @@ import {
 
 // Button to enable touch controls
 export let enableTouchButton = buttonElement(
-  "☐ TOUCH CONTROLS",
+  gameState.touchControls ? "☑ TOUCH CONTROLS" : "☐ TOUCH CONTROLS",
   "button",
   (e) => {
     if (gameState.touchControls) {

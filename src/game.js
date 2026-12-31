@@ -16,7 +16,8 @@ import * as Editor from "./editor.js";
 export let gameState = {
   hasCoil: false,
   editedLevel: false,
-  touchControls: false,
+  // on from the start where a finger is the only way to play
+  touchControls: matchMedia("(hover: none) and (pointer: coarse)").matches,
   state: 0,
   level: 0,
 };
